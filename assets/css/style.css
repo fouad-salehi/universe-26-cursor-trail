@@ -1,9 +1,21 @@
 :root {
   --square-size: 18px;
+  --bg: #0d1117;
+  --button-bg: #161b22;
+  --button-border: #30363d;
+  --button-color: #e6edf3;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --button-bg: #f6f8fa;
+  --button-border: #d0d7de;
+  --button-color: #24292f;
 }
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -11,8 +23,42 @@ body {
   margin: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
-  background: transparent;
+  background: var(--bg);
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: background-color 200ms ease;
+}
+
+#theme-toggle {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--button-color);
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 1000000;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 2px;
 }
 
 .code-square {
@@ -23,7 +69,7 @@ body {
   align-items: center;
   justify-content: center;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 12px;
+  font-size: calc(var(--square-size) * 0.67);
   font-weight: 800;
   line-height: 1;
   pointer-events: none;

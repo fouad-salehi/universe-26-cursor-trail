@@ -31,10 +31,11 @@ Try Universe 26 Cursor Trail directly in your browser: [**Open Live Demo**](http
 ## Screenshots
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/383f3441-5208-49e8-a618-3ffb51c44f02" width="32%" alt="Universe 26 Cursor Trail - Main Preview">
-  <img src="https://github.com/user-attachments/assets/469f5e53-7ca9-44a7-9e09-4d0ea52d6f8c" width="32%" alt="Universe 26 Cursor Trail - Cursor Trail Detail">
-  <img src="https://github.com/user-attachments/assets/e013d835-21e1-4f26-a2d6-a733824b69fa" width="32%" alt="Universe 26 Cursor Trail - Animation Preview">
+  <img src="https://github.com/user-attachments/assets/67c8ff69-ead7-4c0a-a644-e703c2fd444b" width="32%" alt="Universe 26 Cursor Trail - Preview 1">
+  <img src="https://github.com/user-attachments/assets/bf18adf9-0136-4819-ae57-49e0ed297477" width="32%" alt="Universe 26 Cursor Trail - Preview 2">
+  <img src="https://github.com/user-attachments/assets/cb1aaa7f-a552-4c8f-a5b7-d90475e80b6d" width="32%" alt="Universe 26 Cursor Trail - Preview 3">
 </p>
+
 
 ## Technologies
 

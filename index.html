@@ -2,11 +2,98 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <meta name="theme-color" content="#0d1117">
         <title>Universe 26 Cursor Trail</title>
+        <script>
+            (function () {
+                var theme = null;
+                try {
+                    var stored = JSON.parse(localStorage.getItem("cursor-trail-settings"));
+                    if (stored && typeof stored.theme === "string") {
+                        theme = stored.theme;
+                    }
+                } catch (error) {}
+                if (!theme) {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                }
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
         <link rel="stylesheet" href="./assets/css/style.css">
         <script src="./assets/js/cursor-trail.js" defer></script>
     </head>
-    <body></body>
+    <body>
+        <div id="toolbar">
+            <button type="button" id="theme-toggle" class="toolbar-button" aria-label="Switch to dark theme" aria-pressed="false">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="nav-label">Theme</span>
+            </button>
+            <button type="button" id="settings-toggle" class="toolbar-button" aria-label="Open settings" aria-expanded="false" aria-controls="settings-panel">
+                <svg class="icon-settings" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="21" x2="4" y2="14"/>
+                    <line x1="4" y1="10" x2="4" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="3"/>
+                    <line x1="20" y1="21" x2="20" y2="16"/>
+                    <line x1="20" y1="12" x2="20" y2="3"/>
+                    <line x1="1" y1="14" x2="7" y2="14"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <span class="nav-label">Settings</span>
+            </button>
+        </div>
+
+        <section id="settings-panel" aria-label="Settings" hidden>
+            <div class="panel-section">
+                <h2 class="panel-title">Palette</h2>
+                <div id="palette-options" class="palette-grid" role="group" aria-label="Color palette"></div>
+            </div>
+            <div class="panel-section">
+                <h2 class="panel-title">Symbols</h2>
+                <div id="symbol-options" class="symbol-grid" role="group" aria-label="Symbol set"></div>
+            </div>
+            <div class="panel-section">
+                <div class="slider-row">
+                    <label class="panel-title" for="size-input">Square size</label>
+                    <output id="size-output" for="size-input"></output>
+                </div>
+                <input id="size-input" type="range" min="10" max="48" step="2">
+            </div>
+            <div class="panel-section">
+                <div class="slider-row">
+                    <label class="panel-title" for="lifetime-input">Lifetime</label>
+                    <output id="lifetime-output" for="lifetime-input"></output>
+                </div>
+                <input id="lifetime-input" type="range" min="100" max="2000" step="50">
+            </div>
+            <button type="button" id="reset-settings">Reset to defaults</button>
+        </section>
+
+        <footer id="site-footer">
+            <span>Original code by <a href="https://github.com/fouad-salehi" target="_blank" rel="noopener noreferrer">Fouad Salehi</a></span>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <span>Small modifications by <a href="https://github.com/theinternetisahellhole" target="_blank" rel="noopener noreferrer">THE INTERNET IS A HELLHOLE</a></span>
+        </footer>
+    </body>
 </html>

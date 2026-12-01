@@ -11,7 +11,6 @@ const SYMBOLS = ["<", ">", "{", "}", "/", ";", "!", "=", "(", ")"];
 const THEMES = {
   dark: {
     background: "#0d1117",
-    icon: "☀",
     colors: [
       "#58a6ff",
       "#bc8cff",
@@ -24,7 +23,6 @@ const THEMES = {
   },
   light: {
     background: "#ffffff",
-    icon: "☾",
     colors: [
       "#0969da",
       "#8250df",
@@ -69,7 +67,6 @@ function applyTheme(name) {
   }
 
   if (toggleButton) {
-    toggleButton.textContent = THEMES[name].icon;
     toggleButton.setAttribute(
       "aria-label",
       name === "dark" ? "Switch to light theme" : "Switch to dark theme"
